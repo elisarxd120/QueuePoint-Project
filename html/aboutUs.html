@@ -1,0 +1,222 @@
+<!--
+ * html/aboutUs.html - Information Page about QueuePoint and Cavite State University.
+ *
+ * This file serves as an informational page, detailing the purpose and benefits of the
+ * QueuePoint system, as well as providing insights into the institutional directives of
+ * Cavite State University (CvSU). It aims to inform users about the project's mission,
+ * the advantages it offers, and the core values of the university it serves.
+ *
+ * The HTML structure utilizes Bootstrap 5 for responsiveness and includes custom styles from
+ * `global.css` and `landingPage.css` (which appears to be linked for general theme consistency).
+ * The page features a consistent navigation bar and a `Hero Section` that introduces QueuePoint
+ * and its mission. Subsequent sections elaborate on the `Project Purpose` (Our Mission),
+ * `Key Benefits` (Time-Saving Efficiency, Seamless Accessibility, Robust Security & Accuracy)
+ * of using QueuePoint, and `Our Commitment` to excellence. A dedicated section highlights
+ * `Cavite State University Institutional Directives`, including its Vision, Mission, and Quality Policy,
+ * presented in an organized card layout. The page concludes with a call to action, encouraging
+ * users to start a document request, and a consistent footer. No specific JavaScript is unique
+ * to this page beyond Bootstrap's bundle.
+ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="CvSU About Us, CvSU Information">
+    <meta name="description" content="Learn more about CvSU's Document Request System">
+    <meta name="author" content="Group RedRivon">
+    <title>About Us | CvSU</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="../styles/global.css">
+    <link rel="stylesheet" href="../styles/landingPage.css">
+</head>
+<body>
+    <header class="navbar navbar-expand-lg navbar-dark bg-primary-theme px-4">
+        <a class="navbar-brand" href="landingPage.html">
+            <img src="../assets/qpointlogo.png" alt="QueuePoint Logo" height="45"> QueuePoint
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="landingPage.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="requestPage.php">Request</a></li>
+                <li class="nav-item"><a class="nav-link active" href="aboutUs.html">About Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="contactPage.html">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="col-lg-12 hero-content-text text-center">
+                <div class="d-flex align-items-center justify-content-center mb-4">
+                    <img src="../assets/qpointlogo.png" alt="QueuePoint Logo" height="150" class="me-3">
+                    <h1 class="mb-0">QueuePoint</h1>
+                </div>
+                <h1 class="display-4 fw-bold mb-3 text-white">About Our Document Request & Queue Management System</h1>
+                <p class="lead text-white">
+                    The QueuePoint system is designed to revolutionize the document request and queue management process within the university. By providing an intuitive online platform, it significantly reduces manual handling, minimizes wait times for students, and streamlines operations for the campus registrar. This project aims to enhance efficiency, transparency, and overall service delivery, creating a more organized and user-friendly experience for everyone involved in academic document processing.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Purpose / What We Do -->
+    <section class="py-5 purpose-section">
+        <div class="container">
+            <div class="row featurette align-items-center">
+                <div class="col-md-7">
+                    <h2 class="featurette-heading fw-bold">Our Mission: <span class="text-muted">Revolutionizing Document Management.</span></h2>
+                    <p class="lead">
+                        At QueuePoint, our core purpose is to transform the traditional, often cumbersome, process of academic document requests into a seamless, digital experience. We leverage technology to reduce physical queues, minimize administrative burden on the campus registrar, and provide students with a transparent, efficient way to obtain their essential documents, from transcripts to certificates.
+                    </p>
+                </div>
+                <div class="col-md-5 text-center">
+                    <img src="../assets/cvsuBG.png" alt="Document Management" class="img-fluid rounded shadow-lg"> <!-- Using a relevant image -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Benefits Section -->
+    <section class="py-5 text-center key-benefits-section">
+        <div class="container">
+            <h2 class="fw-bold mb-5">Experience the QueuePoint Advantage</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <i class="fas fa-clock fa-3x mb-3 text-primary-theme"></i>
+                            <h5 class="card-title fw-bold">Time-Saving Efficiency</h5>
+                            <p class="card-text">Drastically cut down on physical queues and processing times. Our streamlined online platform means less waiting for students and faster turnaround for the registrar.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <i class="fas fa-mobile-alt fa-3x mb-3 text-primary-theme"></i>
+                            <h5 class="card-title fw-bold">Seamless Accessibility</h5>
+                            <p class="card-text">Request documents anytime, anywhere, using any device. Real-time updates keep you informed, bringing the registrar's office to your fingertips.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <i class="fas fa-shield-alt fa-3x mb-3 text-primary-theme"></i>
+                            <h5 class="card-title fw-bold">Robust Security & Accuracy</h5>
+                            <p class="card-text">Your data is protected with advanced security measures. Automated processes ensure accuracy in document issuance, reducing errors and enhancing trust.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Commitment Section -->
+    <section class="py-5 commitment-section text-white" style="background: url('../assets/cvsuBG-blurred.png') no-repeat center center/cover;">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">Our Commitment to Excellence at QueuePoint</h2>
+            <div class="row align-items-center">
+                <div class="col-md-6 mb-4 text-center">
+                    <img src="../assets/qpointlogo.png" alt="QueuePoint Commitment" class="img-fluid rounded shadow-lg" style="max-height: 250px;"> <!-- Using QueuePoint logo -->
+                </div>
+                <div class="col-md-6 mb-4">
+                    <p class="lead">
+                        Our dedication to QueuePoint extends beyond just technology; it's about fostering an environment of efficiency and trust. We are committed to continuous improvement, ensuring that the system evolves with the needs of our users. This commitment translates into reliable performance, responsive support, and a secure platform that protects student data while facilitating seamless document access.
+                    </p>
+                    <ul class="list-unstyled">
+                        <li class="mb-3"><i class="fas fa-check-circle text-accent-theme me-2"></i> User-centric design for intuitive and effortless navigation.</li>
+                        <li class="mb-3"><i class="fas fa-check-circle text-accent-theme me-2"></i> Consistent and accurate processing for all document requests.</li>
+                        <li class="mb-3"><i class="fas fa-check-circle text-accent-theme me-2"></i> Prompt and effective support to address any user inquiries.</li>
+                        <li class="mb-3"><i class="fas fa-check-circle text-accent-theme me-2"></i> A secure and resilient platform safeguarding all sensitive information.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision, Mission, Quality Policy Section -->
+    <section class="py-5 vmqp-section" style="background: url('../assets/cvsuBG-blurredWcolor.png') no-repeat center center/cover;">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5 text-white">Cavite State University Institutional Directives</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-lg">
+                        <div class="card-body bg-white text-dark">
+                            <h4 class="card-title fw-bold mb-3">Vision</h4>
+                            <p class="card-text">The premier university in historic Cavite globally recognized for excellence in character development, academics, research, innovation and sustainable community engagement.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-lg">
+                        <div class="card-body bg-white text-dark">
+                            <h4 class="card-title fw-bold mb-3">Mission</h4>
+                            <p class="card-text">Cavite State University shall provide excellent, equitable and relevant educational opportunities in the arts, sciences and technology through quality instruction and responsive research and development activities. It shall produce professional, skilled and morally upright individuals for global competitiveness.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-lg">
+                        <div class="card-body bg-white text-dark">
+                            <h4 class="card-title fw-bold mb-3">Quality Policy</h4>
+                            <p class="card-text">We Commit to the highest standards of education, value our stakeholders, Strive for continual improvement of our products and services, and Uphold the University's tenets of Truth, Excellence, and Service to produce globally competitive and morally upright individuals.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-5 text-center">
+        <div class="container">
+            <h2 class="fw-bold mb-4 text-white">Ready to Request a Document?</h2>
+            <a href="requestPage.php" class="btn btn-primary btn-lg">Start Your Request Now</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Cavite State University</h4>
+                    <p>Building futures, one student at a time.</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Soldiers Hills IV, Molino VI, Bacoor City, Cavite</p>
+                    <p><i class="fas fa-phone-alt"></i> (046) 476 5029</p>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:cvsubacoor@cvsu.edu.ph" class="text-decoration-none text-light">cvsubacoor@cvsu.edu.ph</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="landingPage.html">Home</a></li>
+                        <li><a href="requestPage.php">Request Document</a></li>
+                        <li><a href="aboutUs.html">About Us</a></li>
+                        <li><a href="contactPage.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://www.facebook.com/share/16NkS74d7v/" class="text-light"><i class="fab fa-facebook-f"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center py-3">
+                <p>&copy; 2025 Cavite State University. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

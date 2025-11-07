@@ -1,0 +1,328 @@
+/* Global Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+/* Custom Properties (CSS Variables) */
+:root {
+    --primary-color: #006650; /* Richer Dark Green - main brand color */
+    --secondary-color: #008066; /* Slightly lighter green for accents/hover */
+    --accent-color: #FFD700; /* Vibrant Gold - for buttons, highlights */
+    --text-dark: #222222; /* Darker text for readability */
+    --text-light: #ffffff; /* Light text for dark backgrounds */
+    --background-light: #f0f2f5; /* Slightly darker light background for sections */
+    --border-color: #cccccc; /* Slightly darker border for cards/inputs */
+    --shadow-light: rgba(0, 0, 0, 0.2); /* More pronounced subtle shadow for cards */
+    --shadow-medium: rgba(0, 0, 0, 0.35); /* More pronounced shadow on hover */
+}
+
+/* Global Box-sizing */
+html {
+    box-sizing: border-box;
+    height: 100%; /* Ensure html takes full height */
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+}
+
+/* Fade-in animation for elements */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Body and Base Typography */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif; /* Unify font as per previous request */
+    color: var(--text-dark);
+    line-height: 1.6;
+    background-color: var(--background-light); /* Fallback for browsers that don't support images */
+    background-image: linear-gradient(rgba(0, 77, 64, 0.6), rgba(0, 77, 64, 0.6)), url('../assets/cvsuBG-blurredWcolor.png'); /* Matched opacity to contactPage.html hero */
+    background-size: cover; /* Cover the entire background */
+    background-position: center; /* Center the image */
+    background-attachment: fixed; /* Make the background fixed when scrolling */
+    -webkit-font-smoothing: antialiased; /* Smoother fonts */
+    -moz-osx-font-smoothing: grayscale; /* Smoother fonts */
+    display: flex; /* Use flexbox for overall layout */
+    flex-direction: column; /* Arrange content vertically */
+    min-height: 100vh; /* Ensure body takes at least full viewport height */
+    margin: 0; /* Remove default body margin */
+}
+
+/* Page Wrapper for sticky footer */
+.page-wrapper {
+    flex: 1; /* Allows the page-wrapper to grow and push the footer down */
+    display: flex; /* Apply flex to direct children inside wrapper as well */
+    flex-direction: column; /* Stack content vertically */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); /* Subtle shadow for the page wrapper itself */
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Segoe UI', Arial, sans-serif; /* Consistent heading font */
+    color: var(--primary-color);
+    font-weight: 700;
+    margin-top: 1em;
+    margin-bottom: 0.5em;
+}
+
+h1 {
+    font-size: 2.8em;
+}
+
+h2 {
+    font-size: 2.2em;
+}
+
+h3 {
+    font-size: 1.8em;
+}
+
+/* Links */
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--secondary-color);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary-color) !important; /* Changed to primary color */
+    color: var(--text-light) !important;
+    border: 1px solid var(--primary-color) !important; /* Border matches primary color */
+    padding: 0.75em 1.5em;
+    border-radius: 0.5em;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    box-shadow: 0 4px 8px var(--shadow-light); /* Added shadow to buttons */
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-color) !important; /* Hover state uses secondary color */
+    border-color: var(--secondary-color) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px var(--shadow-medium); /* More pronounced shadow on hover */
+}
+
+.btn-outline-primary {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    transition: all 0.3s ease;
+    font-weight: 600;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Added shadow to outline buttons */
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px var(--shadow-medium);
+}
+
+/* Cards and Containers */
+.card {
+    border-radius: 12px; /* Slightly more rounded corners */
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35); /* Much stronger and more diffuse shadow */
+    border: 2px solid var(--border-color); /* Thicker border for more definition */
+    background-color: #ffffff; /* Ensure card has a solid white background */
+    transition: all 0.4s ease; /* Slightly longer transition */
+    animation: fadeIn 0.8s ease-out forwards; /* Apply fade-in animation */
+    overflow: hidden; /* Ensure content stays within rounded corners */
+}
+
+.card:hover {
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45); /* Even stronger shadow on hover */
+    transform: translateY(-10px); /* More pronounced lift on hover */
+}
+
+/* Form Elements */
+.form-control,
+.form-select {
+    border-radius: 0.6em; /* Slightly more rounded inputs */
+    border: 2px solid var(--border-color); /* Thicker default border */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Add transition for smoothness */
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--secondary-color); /* Highlight with secondary color on focus */
+    box-shadow: 0 0 0 0.3rem rgba(0, 128, 102, 0.35); /* More visible and slightly more spread focus shadow using secondary color */
+}
+
+/* Utility Classes (if needed) */
+.text-primary-theme {
+    color: var(--primary-color) !important;
+}
+
+.bg-primary-theme {
+    background-color: var(--primary-color) !important;
+}
+
+.text-accent-theme {
+    color: var(--accent-color) !important;
+}
+
+.bg-accent-theme {
+    background-color: var(--accent-color) !important;
+}
+
+/* General Section Padding */
+section {
+    padding: 60px 0;
+}
+
+/* Scroll to Top Button */
+#scrollToTop {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    width: 45px; /* Slightly larger */
+    height: 45px; /* Slightly larger */
+    border-radius: 50%;
+    display: none; /* Hidden by default */
+    justify-content: center;
+    align-items: center;
+    font-size: 1.3em; /* Slightly larger icon */
+    box-shadow: 0 4px 12px var(--shadow-medium); /* More pronounced shadow */
+    cursor: pointer;
+    z-index: 1000;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#scrollToTop:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-3px); /* More pronounced lift */
+    box-shadow: 0 6px 15px var(--shadow-medium);
+}
+
+/* Common Navigation Bar (Bootstrap based) */
+.navbar {
+    background: linear-gradient(to right, var(--primary-color), var(--secondary-color)) !important; /* Subtle gradient */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* More pronounced shadow to the navbar */
+}
+.navbar-brand, .navbar-brand img {
+    color: var(--text-light);
+}
+.navbar-nav .nav-link {
+    color: var(--text-light) !important; /* Important to override Bootstrap */
+    font-size: 1.15em; /* Slightly increased font size */
+    transition: color 0.3s;
+}
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: var(--accent-color) !important;
+}
+
+/* Footer Styling */
+.footer {
+    background: var(--primary-color);
+    color: var(--text-light);
+    padding: 40px 0 20px;
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.2); /* Add top shadow for separation */
+}
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+.footer-section h4 {
+    font-size: 19px; /* Slightly larger */
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+.footer-links li {
+    margin-bottom: 10px;
+}
+.footer-links a {
+    color: #ddd; /* Slightly lighter than text-light for subtle contrast */
+    text-decoration: none;
+    transition: color 0.3s;
+}
+.footer-links a:hover {
+    color: var(--accent-color);
+}
+.footer-section p {
+    margin-bottom: 10px;
+    color: #ddd;
+}
+.footer-section i {
+    margin-right: 10px;
+    color: var(--accent-color);
+}
+
+/* Alerts */
+.alert {
+    border-radius: 8px;
+    margin: 10px 0;
+    padding: 15px;
+    border-left: 4px solid; /* Generic border for all alerts, color will be specific */
+}
+
+.alert-danger {
+    background-color: #fff2f2;
+    border-color: var(--primary-color); /* Uses primary color for danger border */
+    color: var(--primary-color);
+}
+
+/* Admin Dashboard Specific Styles - Moved from adminDashboard.php */
+.dashboard-card.card {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+.dashboard-card.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+.admin-btn-primary.btn-primary {
+    background-color: #004d40;
+    border: none;
+    transition: all 0.3s ease;
+}
+.admin-btn-primary.btn-primary:hover {
+    background-color: #00695c;
+    transform: translateY(-1px);
+}
+.badge.bg-warning-admin {
+    background-color: var(--accent-color) !important;
+    color: var(--primary-color) !important;
+}
+.badge.bg-primary-admin {
+    background-color: var(--primary-color) !important;
+    color: var(--text-light) !important;
+}
+.badge.bg-success-admin {
+    background-color: #28a745 !important;
+    color: var(--text-light) !important;
+}
+.badge.bg-danger-admin {
+    background-color: #dc3545 !important;
+    color: var(--text-light) !important;
+}
+.admin-btn-outline-primary.btn-outline-primary {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+.admin-btn-outline-primary.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+.current-number {
+    color: var(--primary-color);
+} 

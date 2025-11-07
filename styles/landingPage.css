@@ -1,0 +1,650 @@
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Navigation Bar */
+.nav {
+    background: #004d40; /* Dark Green */
+    padding: 15px 30px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav .logo {
+    display: flex;
+    align-items: center;
+    color: white;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.nav .logo img {
+    margin-right: 10px;
+}
+
+.navigation a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 16px;
+    font-weight: 400;
+    transition: color 0.3s;
+}
+
+.navigation a:hover {
+    color: #ffd700; /* Gold */
+    }
+
+    /* Scroll to Top Button */
+#scrollToTop {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #ffd700; /* Gold */
+    color: #004d40; /* Dark Green */
+    padding: 12px 15px;
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    display: none; /* Initially hidden */
+    transition: 0.3s;
+    z-index: 999; /* Ensure it's above other content */
+}
+
+#scrollToTop:hover {
+    background: #e6c300;
+    transform: scale(1.1);
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(rgba(0, 77, 64, 0.6), rgba(0, 77, 64, 0.6)), url("../assets/cvsuBG-blurredWcolor.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Parallax effect */
+    color: var(--text-light);
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero .container {
+    max-width: 1200px; /* Adjust container width for two columns */
+    display: flex; /* Use flexbox for alignment */
+    align-items: center; /* Vertically center content */
+}
+
+.hero-content-text {
+    text-align: left; /* Align text to the left */
+    padding-right: 30px; /* Add some space between text and carousel */
+}
+
+.hero-content-text h1 {
+    font-size: 3.5em;
+    margin-bottom: 0.5em;
+    color: var(--text-light);
+    font-weight: 800;
+}
+
+.hero-content-text p {
+    font-size: 1.1em; /* Slightly smaller font for description */
+    margin-bottom: 1.5em;
+    color: var(--text-light);
+}
+
+.hero-content-text img {
+    display: block; /* Ensure the logo is treated as a block element */
+    margin-bottom: 20px; /* Space below the logo */
+}
+
+.hero-carousel-container {
+    padding-left: 30px; /* Add some space between text and carousel */
+}
+
+.hero-carousel-container .carousel-item img {
+    border-radius: 10px; /* Rounded corners for carousel images */
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3); /* Subtle shadow for images */
+}
+
+/* Responsive Design for Hero Section */
+@media (max-width: 991px) { /* Adjust breakpoint for larger screens for columns */
+    .hero .container {
+        flex-direction: column; /* Stack columns vertically */
+    }
+    .hero-content-text,
+    .hero-carousel-container {
+        padding-right: 0;
+        padding-left: 0;
+        text-align: center; /* Center align content on smaller screens */
+    }
+
+    .hero-content-text {
+        margin-bottom: 40px; /* Space between text and carousel when stacked */
+    }
+
+    .hero-content-text img {
+        margin: 0 auto 20px auto; /* Center logo on smaller screens */
+    }
+}
+
+@media (max-width: 767px) { /* Existing breakpoint for smaller mobiles */
+    .hero-content-text h1 {
+        font-size: 2.5em;
+    }
+
+    .hero-content-text p {
+        font-size: 1.2em;
+    }
+}
+
+/* Button Styling */
+.btn-primary {
+    display: inline-block;
+    background: #ffd700;
+    color: #004d40;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    font-weight: 600;
+    border-radius: 50px; /* Pill button style */
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: #e6c300;
+    color: #00352f;
+    transform: scale(1.05);
+}
+
+/* Features Section */
+.features {
+    padding: 80px 0;
+    background-color: var(--background-light);
+}
+
+.features h2 {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 2.5em;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.feature-card {
+    background-color: var(--text-light);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px var(--shadow-light);
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+.feature-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 25px var(--shadow-medium);
+}
+
+.feature-card i {
+    font-size: 3.5em;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover i {
+    transform: scale(1.1);
+}
+
+.feature-card h3 {
+    font-size: 1.6em;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.feature-card p {
+    color: var(--text-dark);
+    font-size: 1em;
+}
+
+/* New: Compact Feature Card for integrated section */
+.feature-card-compact {
+    background-color: var(--text-light);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px var(--shadow-light);
+    text-align: center;
+    margin-bottom: 20px; /* Space between compact cards */
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color); /* Added border */
+}
+
+.feature-card-compact:hover {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 6px 18px var(--shadow-medium);
+}
+
+.feature-card-compact i {
+    font-size: 2.5em; /* Slightly smaller icon */
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    transition: transform 0.3s ease;
+}
+
+.feature-card-compact:hover i {
+    transform: scale(1.05);
+}
+
+.feature-card-compact h4 {
+    font-size: 1.3em; /* Smaller heading */
+    margin-bottom: 8px;
+    color: var(--primary-color);
+}
+
+.feature-card-compact p {
+    font-size: 0.9em; /* Smaller paragraph text */
+    color: var(--text-dark);
+    line-height: 1.4;
+}
+
+/* Footer Styling */
+.footer {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: 40px 0;
+    font-size: 0.95em;
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-section h4 {
+    color: var(--accent-color);
+    margin-bottom: 15px;
+    font-size: 1.4em;
+}
+
+.footer-section p,
+.footer-section ul {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li a {
+    color: rgba(255, 255, 255, 0.8);
+    transition: color 0.3s ease;
+}
+
+.footer-links li a:hover {
+    color: var(--accent-color);
+}
+
+.footer hr {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    margin: 20px 0;
+}
+
+/* Media Queries for responsiveness */
+@media (max-width: 768px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-card {
+        padding: 20px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-section {
+        min-width: unset;
+        width: 100%;
+    }
+}
+
+
+/* Call to Action Section */
+.cta-section {
+    padding: 80px 0;
+    background: var(--primary-color); /* Dark green background */
+    color: var(--text-light);
+    text-align: center;
+}
+
+.cta-section h2 {
+    font-size: 2.8em;
+    margin-bottom: 20px;
+    color: var(--text-light); /* White text for dark background */
+}
+
+.cta-section p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.cta-buttons .btn-primary {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border-radius: 50px;
+}
+
+/* Queue Display Section */
+#queue-display-section {
+    padding: 60px 0;
+    background-color: #f0fdf9; /* IMPORTANT: This should be a very light, subtle green background */
+}
+
+#queue-display-section .container {
+    max-width: 900px;
+}
+
+#queue-display-section .counter-display {
+    background-color: var(--text-light);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px var(--shadow-light);
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color); /* Added border */
+}
+
+#queue-display-section .counter-display:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px var(--shadow-medium);
+}
+
+#queue-display-section .current-number {
+    font-size: 4em;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin: 10px 0;
+}
+
+#queue-display-section .counter-title {
+    font-size: 2em;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+#queue-error-message {
+    color: var(--primary-color);
+    text-align: center;
+    margin-top: 20px;
+    font-weight: 600;
+}
+
+/* Student Status Section */
+#student-status-section {
+    padding: 80px 0;
+    background-color: var(--background-light);
+}
+
+#student-status-section .container {
+    max-width: 900px;
+}
+
+#student-status-section .header-section {
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 15px;
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#student-status-section .header-section h2 {
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 2.2em;
+}
+
+#student-status-section .info-block {
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 30px;
+    margin-bottom: 30px;
+    background-color: var(--text-light);
+    box-shadow: 0 5px 15px var(--shadow-light);
+}
+
+#student-status-section .info-block h5 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    font-size: 1.5em;
+}
+
+#student-status-section .info-item {
+    display: flex;
+    margin-bottom: 12px;
+    font-size: 1.1em;
+}
+
+#student-status-section .info-item strong {
+    width: 180px;
+    flex-shrink: 0;
+    color: var(--text-dark);
+}
+
+#student-status-section .info-item span {
+    flex-grow: 1;
+    color: var(--text-dark);
+}
+
+#student-status-section .table th,
+#student-status-section .table td {
+    vertical-align: middle;
+    padding: 15px;
+}
+
+#student-status-section .badge {
+    font-size: 0.9em;
+    padding: 0.6em 1em;
+    border-radius: 0.5rem;
+    font-weight: 600;
+}
+
+#student-status-section .form-control,
+#student-status-section .btn-primary {
+    border-radius: 0.5em;
+}
+
+#student-status-section .btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--text-light);
+}
+
+#student-status-section .btn-primary:hover {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: var(--text-light);
+}
+
+/* About Us Section Specific Styles */
+
+.purpose-section {
+    background-color: var(--background-light);
+    position: relative;
+    overflow: hidden;
+}
+
+.purpose-section .img-fluid {
+    max-height: 400px; /* Limit image height */
+    object-fit: cover; /* Ensure image covers the area */
+    width: 100%;
+}
+
+.key-benefits-section {
+    background-color: #e0f2f1; /* Light teal background */
+    position: relative;
+    overflow: hidden;
+}
+
+.key-benefits-section .card {
+    border: none;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+}
+
+.key-benefits-section .card:hover {
+    transform: translateY(-5px);
+}
+
+.key-benefits-section .card-body i {
+    color: var(--primary-color);
+}
+
+.commitment-section {
+    color: var(--text-light);
+    position: relative;
+    overflow: hidden;
+    padding: 80px 0;
+    background-attachment: fixed; /* Ensures parallax effect */
+}
+
+.commitment-section .container {
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent overlay for text readability */
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.commitment-section h2, .commitment-section p, .commitment-section li {
+    color: var(--text-light); /* Ensure text is light against dark overlay */
+}
+
+.commitment-section .img-fluid {
+    border: 5px solid var(--accent-color); /* Add a border to the logo */
+}
+
+.vmqp-section {
+    position: relative;
+    overflow: hidden;
+    padding: 80px 0;
+    background-attachment: fixed; /* Ensures parallax effect */
+}
+
+.vmqp-section .container {
+    background-color: rgba(255, 255, 255, 0.85); /* Slightly transparent white overlay */
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.vmqp-section h2 {
+    color: var(--primary-color) !important; /* Ensure heading is dark */
+}
+
+.vmqp-section .card {
+    border: none;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+}
+
+.vmqp-section .card:hover {
+    transform: translateY(-5px);
+}
+
+.vmqp-section .card-body {
+    color: var(--text-dark);
+}
+
+.vmqp-section .card-title {
+    color: var(--primary-color);
+}
+
+/* Contact Page Specific Styles */
+.contact-page-body {
+    background: linear-gradient(rgba(0, 77, 64, 0.7), rgba(0, 77, 64, 0.7)), url('../assets/cvsuBG-upscaled.jpeg') no-repeat center center/cover; /* Dynamic background */
+    background-attachment: fixed;
+    color: var(--text-dark);
+}
+
+.contact-hero-section {
+    background-color: transparent; /* Hero section will blend with body background */
+    color: var(--text-light); /* Ensure text is readable */
+    padding: 80px 0;
+}
+
+.contact-hero-section h1 {
+    color: var(--text-light);
+}
+
+.contact-hero-section p {
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 800px;
+    margin: 0 auto 20px auto;
+}
+
+.contact-content-section {
+    padding-bottom: 50px;
+}
+
+.contact-info-card,
+.contact-form-card {
+    background-color: var(--text-light); /* White background for cards */
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); /* More prominent shadow */
+    transition: transform 0.3s ease-in-out;
+}
+
+.contact-info-card:hover,
+.contact-form-card:hover {
+    transform: translateY(-8px); /* Lift card on hover */
+}
+
+.contact-info-card .list-unstyled li i {
+    color: var(--primary-color);
+    font-size: 1.2em;
+}
+
+.contact-info-card .btn-outline-primary {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.contact-info-card .btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    transform: scale(1.1); /* Pop on hover */
+    box-shadow: 0 4px 8px var(--shadow-medium);
+}

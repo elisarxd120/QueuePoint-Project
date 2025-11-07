@@ -1,0 +1,409 @@
+<!--
+ * html/landingPage.html - Main Landing Page and Queue Display for QueuePoint.
+ *
+ * This file serves as the public-facing homepage for the QueuePoint document request system.
+ * It introduces the system's benefits, provides a real-time queue display for Counter 1 and Counter 2,
+ * and allows students to check the status of their individual requests. The page is designed
+ * to be informative, user-friendly, and visually engaging.
+ *
+ * The HTML structure is built with Bootstrap 5 for responsiveness and includes custom styles from
+ * `global.css` and `landingPage.css`. It features a pre-loading spinner (`loader-wrapper`)
+ * for a smoother user experience. The header includes a navigation bar with links to key sections
+ * of the site. The `Hero Section` provides an overview of QueuePoint with engaging text and a
+ * dynamic image carousel. The `Combined Queue Display & How It Works Section` is central, displaying
+ * the 'now serving' queue numbers for each counter (fetched and updated via JavaScript from
+ * `api/get_current_numbers.php`) and explaining the three-step request process. The `Student's Request Status Section`
+ * allows students to look up their request history by student number, fetching data from `api/get_student_all_requests.php`.
+ * JavaScript handles the dynamic updates, form submissions, and UI interactions like the scroll-to-top button.
+ * A consistent footer with quick links and copyright information completes the page.
+ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CvSU Document Request System - Request academic documents online with ease">
+    <meta name="keywords" content="CvSU, Cavite State University, document request, academic documents, online request">
+    <meta name="author" content="Group RedRivon">
+    <title>Document Request System | CvSU</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="../styles/global.css">
+    <link rel="stylesheet" href="../styles/landingPage.css">
+    <link rel="icon" href="../assets/cvsulogo.png" type="image/png">
+</head>
+<body>
+    <!-- Loader -->
+    <div id="loader-wrapper">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="navbar navbar-expand-lg navbar-dark bg-primary-theme px-4">
+        <a class="navbar-brand" href="landingPage.html">
+            <img src="../assets/qpointlogo.png" alt="QueuePoint Logo" height="45"> QueuePoint
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active" href="landingPage.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="requestPage.php">Request</a></li>
+                <li class="nav-item"><a class="nav-link" href="aboutUs.html">About Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="contactPage.html">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content-text">
+                    <div class="d-flex align-items-center mb-4">
+                        <img src="../assets/qpointlogo.png" alt="QueuePoint Logo" height="150" class="me-3">
+                        <h1 class="mb-0">QueuePoint</h1>
+                    </div>
+            <h1>Effortless Document Requests</h1>
+            <p>Your needs, our priority. Request your documents with ease.</p>
+                    <p>The QueuePoint system is designed to revolutionize the document request and queue management process within the university. By providing an intuitive online platform, it significantly reduces manual handling, minimizes wait times for students, and streamlines operations for the campus registrar. This project aims to enhance efficiency, transparency, and overall service delivery, creating a more organized and user-friendly experience for everyone involved in academic document processing.</p>
+                    <a href="requestPage.php" class="btn-primary">Request Now</a>
+                </div>
+                <div class="col-lg-6 hero-carousel-container">
+                    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                        </div>
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="../assets/slideshow (1).jpg" class="d-block w-100" alt="Slideshow Image 1">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="../assets/slideshow (2).jpg" class="d-block w-100" alt="Slideshow Image 2">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="../assets/slideshow (3).jpg" class="d-block w-100" alt="Slideshow Image 3">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Combined Queue Display & How It Works Section -->
+    <section id="queue-display-section">
+        <div class="container mt-5">
+            <div class="text-center mb-5">
+                <img src="../assets/qpointlogo.png" alt="QueuePoint Logo" height="80">
+                <h1 class="mt-2">QueuePoint at a Glance</h1>
+            </div>
+            <p id="queue-error-message" class="d-none"></p>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="text-center mb-4">
+                                <h2 class="counter-title">Queue Display</h2>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="counter-display text-center">
+                                <h3 class="counter-title">Counter 1</h3>
+                                <p>Now Serving:</p>
+                                <p class="current-number" id="queue-counter1">---</p>
+                                <p class="mt-3">Documents: COR, Form 137/SF10, Good Moral</p>
+                            </div>
+                        </div>
+                        <div class="col-12 mt-4">
+                            <div class="counter-display text-center">
+                                <h3 class="counter-title">Counter 2</h3>
+                                <p>Now Serving:</p>
+                                <p class="current-number" id="queue-counter2">---</p>
+                                <p class="mt-3">Documents: Transcript of Records, Diploma</p>
+                            </div>
+                        </div>
+                        <div class="col-12 text-center mt-3">
+                            <small>Last updated: <span id="queue-last-updated">-</span></small><br>
+                            <small>Auto-refreshes in <span id="queue-countdown">5</span> seconds</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="text-center mb-4">
+                        <h2>How It Works</h2>
+                    </div>
+                    <div class="feature-card-compact">
+                        <i class="fas fa-file-upload"></i>
+                        <h4>Submit Your Request Online</h4>
+                        <p>Easily fill out and submit your document requests through our intuitive online form. Provide all necessary details from the comfort of your home, initiating the process swiftly and efficiently.</p>
+                    </div>
+                    <div class="feature-card-compact">
+                        <i class="fas fa-clipboard-list"></i>
+                        <h4>Monitor Your Queue Status</h4>
+                        <p>Track the real-time progress of your request using your unique queue number. Our live queue display keeps you informed, reducing physical wait times and providing transparency.</p>
+                    </div>
+                    <div class="feature-card-compact">
+                        <i class="fas fa-handshake"></i>
+                        <h4>Claim Your Document</h4>
+                        <p>Once your request is processed and your queue number is called, proceed to the designated counter. Present your ID and collect your requested document quickly and without hassle.</p>
+                </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student's Request Status Section -->
+    <section id="student-status-section">
+        <div class="container">
+            <div class="header-section">
+                <h2>Student's Request Status</h2>
+                <div class="text-end">
+                    <p class="mb-0">Page: 1 of 1</p>
+                    <p class="mb-0">Today: <span id="current-date"></span></p>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <form id="student-lookup-form" class="row g-3 align-items-end">
+                    <div class="col-md-6">
+                        <label for="studentNumLookup" class="form-label">Enter Student Number</label>
+                        <input type="text" class="form-control" id="studentNumLookup" placeholder="e.g., 202012345" pattern="\d{9}" title="Format: YYYYXXXXX" required>
+                    </div>
+                    <div class="col-md-auto">
+                        <button type="submit" class="btn btn-primary" id="viewStatusBtn">View Status</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="student-info" class="info-block d-none">
+                <h5>Student Information</h5>
+                <div class="info-item"><strong>Student Name:</strong> <span id="student-name-display"></span></div>
+                <div class="info-item"><strong>Student Number:</strong> <span id="student-number-display"></span></div>
+                <div class="info-item"><strong>Course:</strong> <span id="student-course-display"></span></div>
+                <div class="info-item"><strong>Section:</strong> <span id="student-section-display"></span></div>
+            </div>
+
+            <div id="request-history" class="mt-4 d-none">
+                <h5>Request History</h5>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Document Type</th>
+                            <th>Date Requested</th>
+                            <th>Status</th>
+                            <th>Queue #</th>
+                            <th>Counter #</th>
+                        </tr>
+                    </thead>
+                    <tbody id="request-history-body"></tbody>
+                </table>
+            </div>
+
+            <div id="no-requests-message" class="alert alert-info d-none" role="alert">
+                No requests found for this student number.
+            </div>
+
+            <div id="error-message" class="alert alert-danger d-none" role="alert">
+                Error: Could not retrieve student information.
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Cavite State University</h4>
+                    <p>Building futures, one student at a time.</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Soldiers Hills IV, Molino VI, Bacoor City, Cavite</p>
+                    <p><i class="fas fa-phone-alt"></i> (046) 476 5029</p>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:cvsubacoor@cvsu.edu.ph" class="text-decoration-none text-light">cvsubacoor@cvsu.edu.ph</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="landingPage.html">Home</a></li>
+                        <li><a href="requestPage.php">Request Document</a></li>
+                        <li><a href="aboutUs.html">About Us</a></li>
+                        <li><a href="contactPage.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://www.facebook.com/share/16NkS74d7v/" class="text-light"><i class="fab fa-facebook-f"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center py-3">
+                <p>&copy; 2025 Cavite State University. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="scrollToTop" title="Go to top"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Scroll to Top button functionality
+        var scrollToTopButton = document.getElementById("scrollToTop");
+        window.onscroll = function() {scrollFunction()};
+
+        function scrollFunction() {
+            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+                scrollToTopButton.style.display = "block";
+            } else {
+                scrollToTopButton.style.display = "none";
+            }
+        }
+
+        scrollToTopButton.addEventListener('click', function() {
+            document.body.scrollTop = 0; // For Safari
+            document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
+        });
+
+        // Loader functionality
+        window.addEventListener('load', function() {
+            var loaderWrapper = document.getElementById('loader-wrapper');
+            loaderWrapper.style.display = 'none';
+        });
+
+        // Queue Display JavaScript
+        const queueCounter1 = document.getElementById('queue-counter1');
+        const queueCounter2 = document.getElementById('queue-counter2');
+        const queueLastUpdated = document.getElementById('queue-last-updated');
+        const queueCountdown = document.getElementById('queue-countdown');
+        let countdown = 5;
+
+        function updateQueueDisplay() {
+            fetch('../api/get_current_numbers.php')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.success) {
+                        queueCounter1.textContent = data.counter1_number !== null ? data.counter1_number : '---';
+                        queueCounter2.textContent = data.counter2_number !== null ? data.counter2_number : '---';
+                        queueLastUpdated.textContent = new Date().toLocaleTimeString();
+                    } else {
+                        document.getElementById('queue-error-message').textContent = data.message || 'Failed to load queue numbers.';
+                        document.getElementById('queue-error-message').classList.remove('d-none');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching queue numbers:', error);
+                    document.getElementById('queue-error-message').textContent = 'Error loading queue numbers.';
+                    document.getElementById('queue-error-message').classList.remove('d-none');
+                });
+            
+            countdown = 5; // Reset countdown
+            queueCountdown.textContent = countdown;
+        }
+
+        function startCountdown() {
+            if (countdown <= 0) {
+                updateQueueDisplay();
+            }
+            countdown--;
+            queueCountdown.textContent = countdown;
+        }
+
+        updateQueueDisplay(); // Initial load
+        setInterval(startCountdown, 1000); // Update countdown every second
+        setInterval(updateQueueDisplay, 5000); // Refresh queue display every 5 seconds
+
+        // Student Request Status Lookup functionality
+        const studentLookupForm = document.getElementById('student-lookup-form');
+        const studentNumLookupInput = document.getElementById('studentNumLookup');
+        const studentInfoDiv = document.getElementById('student-info');
+        const requestHistoryDiv = document.getElementById('request-history');
+        const noRequestsMessage = document.getElementById('no-requests-message');
+        const errorMessage = document.getElementById('error-message');
+
+        studentLookupForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            const studentNumber = studentNumLookupInput.value.trim();
+
+            // Clear previous results and error messages
+            studentInfoDiv.classList.add('d-none');
+            requestHistoryDiv.classList.add('d-none');
+            noRequestsMessage.classList.add('d-none');
+            errorMessage.classList.add('d-none');
+            document.getElementById('request-history-body').innerHTML = ''; // Clear table body
+
+            if (studentNumber) {
+                fetch(`../api/get_student_all_requests.php?student_number=${encodeURIComponent(studentNumber)}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            if (data.user) {
+                                document.getElementById('student-name-display').textContent = data.user.full_name;
+                                document.getElementById('student-number-display').textContent = data.user.student_number;
+                                document.getElementById('student-course-display').textContent = data.user.course || 'N/A';
+                                document.getElementById('student-section-display').textContent = data.user.section || 'N/A';
+                                studentInfoDiv.classList.remove('d-none');
+
+                                if (data.requests && data.requests.length > 0) {
+                                    let historyHtml = '';
+                                    data.requests.forEach(req => {
+                                        const reqDate = new Date(req.created_at);
+                                        const formattedReqDate = reqDate.toLocaleDateString() + ' ' + reqDate.toLocaleTimeString();
+                                        historyHtml += `
+                                            <tr>
+                                                <td>${req.document_type}</td>
+                                                <td>${formattedReqDate}</td>
+                                                <td><span class="badge bg-secondary">${req.status}</span></td>
+                                                <td>${req.queue_number}</td>
+                                                <td>${req.counter_number}</td>
+                                            </tr>
+                                        `;
+                                    });
+                                    document.getElementById('request-history-body').innerHTML = historyHtml;
+                                    requestHistoryDiv.classList.remove('d-none');
+                                } else {
+                                    noRequestsMessage.classList.remove('d-none');
+                                }
+                            } else {
+                                noRequestsMessage.textContent = 'No student found with that ID.';
+                                noRequestsMessage.classList.remove('d-none');
+                            }
+                        } else {
+                            errorMessage.textContent = data.message || 'An error occurred.';
+                            errorMessage.classList.remove('d-none');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error fetching student requests:', error);
+                        errorMessage.textContent = 'Failed to load student information. Please try again later.';
+                        errorMessage.classList.remove('d-none');
+                    });
+            } else {
+                // If student number is empty or invalid format
+                errorMessage.textContent = 'Please enter a valid 9-digit student number.';
+                errorMessage.classList.remove('d-none');
+            }
+        });
+
+        // Set current date
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString();
+    </script>
+</body>
+</html>

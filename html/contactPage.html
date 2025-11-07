@@ -1,0 +1,249 @@
+<!--
+ * html/contactPage.html - Contact Us Page for QueuePoint.
+ *
+ * This file provides a user-friendly interface for visitors to get in touch with the QueuePoint team.
+ * It features a contact form for submitting messages and clearly displays direct contact information
+ * such as address, phone, email, and operating hours. The page is designed to be responsive and visually appealing,
+ * integrating with the overall theme of the QueuePoint web application.
+ *
+ * The HTML structure utilizes Bootstrap 5 for layout and styling, ensuring responsiveness across devices.
+ * It includes a navigation bar consistent with other pages (`landingPage.html`, `requestPage.php`, `aboutUs.html`)
+ * and a prominent hero section for an inviting welcome. The main content area is divided into two columns:
+ * one displaying contact information (address, phone, email, working hours) with social media links,
+ * and another hosting a detailed contact form. This form uses client-side validation to provide immediate
+ * feedback to the user and submits data to `handlers/contact_handler.php` via a POST request.
+ * JavaScript handles post-submission feedback (success/error alerts) and dynamically updates the UI.
+ * A comprehensive footer provides additional quick links and copyright information.
+ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="QueuePoint Form Request, QueuePoint File Request, Contact QueuePoint">
+    <meta name="description" content="Contact QueuePoint for inquiries related to document requests and queue management.">
+    <meta name="author" content="Group RedRivon">
+    <title>Contact Us | QueuePoint</title>
+    <link rel="shortcut icon" href="../assets/cvsulogo.png" type="image/png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"> <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="../styles/global.css">
+    <link rel="stylesheet" href="../styles/landingPage.css">
+</head>
+<body class="contact-page-body">
+    <header class="navbar navbar-expand-lg navbar-dark bg-primary-theme px-4">
+        <a class="navbar-brand" href="landingPage.html">
+            <img src="../assets/qpointlogo.png" alt="QueuePoint Logo" height="45"> QueuePoint
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="landingPage.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="requestPage.php">Request</a></li>
+                <li class="nav-item"><a class="nav-link" href="aboutUs.html">About Us</a></li>
+                <li class="nav-item"><a class="nav-link active" href="contactPage.html">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section for Contact -->
+    <section class="py-5 text-center contact-hero-section">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-3">Connect with QueuePoint</h1>
+            <p class="lead">
+                We are always happy to hear from you! Whether you have questions about our services, need technical support, or want to provide feedback, our team is here to assist. Reach out to us through the form below or using our direct contact details.
+            </p>
+        </div>
+    </section>
+
+    <div class="container mt-5 contact-content-section">
+        <div class="row justify-content-center">
+            <!-- Contact Information Column -->
+            <div class="col-md-5 mb-4">
+                <div class="card shadow-lg p-4 h-100 contact-info-card">
+                    <h3 class="card-title text-center mb-4">Our Contact Information</h3>
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-3"><i class="fas fa-map-marker-alt me-2 text-primary-theme"></i> Soldiers Hills IV, Molino VI, Bacoor City, Cavite</li>
+                        <li class="mb-3"><i class="fas fa-phone-alt me-2 text-primary-theme"></i> (046) 476 5029</li>
+                        <li class="mb-3"><i class="fas fa-envelope me-2 text-primary-theme"></i> <a href="mailto:cvsubacoor@cvsu.edu.ph" class="text-decoration-none text-light">cvsubacoor@cvsu.edu.ph</a></li>
+                        <li class="mb-3"><i class="fas fa-clock me-2 text-primary-theme"></i> Monday - Friday: 8:00 AM - 5:00 PM</li>
+                    </ul>
+
+                    <div class="mt-4 text-center">
+                        <h4 class="mb-3">Connect With Us</h4>
+                        <a href="https://www.facebook.com/share/16NkS74d7v/" class="btn btn-outline-primary mx-1"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="btn btn-outline-primary mx-1"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="btn btn-outline-primary mx-1"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form Column -->
+            <div class="col-md-7 mb-4">
+                <div class="card shadow-lg p-4 h-100 contact-form-card">
+                    <h3 class="card-title text-center mb-4">Send Us a Message</h3>
+                    <form action="../handlers/contact_handler.php" method="POST" id="contact_form" novalidate>
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" name="name" id="name" placeholder="Full Name" required>
+                            <label for="name">Full Name</label>
+                            <div class="invalid-feedback">Please enter your full name.</div>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input type="email" class="form-control" name="email" id="email" placeholder="Email Address" required>
+                            <label for="email">Email Address</label>
+                            <div class="invalid-feedback">Please enter a valid email address.</div>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input type="tel" class="form-control" name="phone" id="phone" placeholder="Phone Number" required>
+                            <label for="phone">Phone Number</label>
+                            <div class="invalid-feedback">Please enter a valid phone number.</div>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <select class="form-select" name="subject" id="subject" required>
+                                <option value="" selected disabled>Select a Subject</option>
+                                <option value="General Inquiry">General Inquiry</option>
+                                <option value="Support">Support</option>
+                                <option value="Feedback">Feedback</option>
+                            </select>
+                            <label for="subject">Subject</label>
+                            <div class="invalid-feedback">Please select a subject.</div>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <textarea class="form-control" name="message" id="message" rows="5" placeholder="Your Message" style="height: 150px;" required></textarea>
+                            <label for="message">Message</label>
+                            <div class="invalid-feedback">Please enter your message (at least 10 characters).</div>
+                        </div>
+                        <div class="text-center mt-4">
+                            <button type="submit" name="savecontact" class="btn btn-primary btn-lg">Send Message</button>
+                            <button type="reset" class="btn btn-outline-primary btn-lg ms-2">Reset Form</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Cavite State University</h4>
+                    <p>Building futures, one student at a time.</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Soldiers Hills IV, Molino VI, Bacoor City, Cavite</p>
+                    <p><i class="fas fa-phone-alt"></i> (046) 476 5029</p>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:cvsubacoor@cvsu.edu.ph" class="text-decoration-none text-light">cvsubacoor@cvsu.edu.ph</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="landingPage.html">Home</a></li>
+                        <li><a href="requestPage.php">Request Document</a></li>
+                        <li><a href="aboutUs.html">About Us</a></li>
+                        <li><a href="contactPage.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://www.facebook.com/share/16NkS74d7v/" class="text-light"><i class="fab fa-facebook-f"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center py-3">
+                <p>&copy; 2025 Cavite State University. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Existing JavaScript for form submission feedback
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const formElement = document.getElementById('contact_form');
+            const formParent = formElement.closest('.card-body') || formElement;
+
+            if (urlParams.has('success')) {
+                const alertDiv = document.createElement('div');
+                alertDiv.className = 'alert alert-success alert-dismissible fade show';
+                alertDiv.role = 'alert';
+                alertDiv.innerHTML = 'Your message has been sent successfully! We will get back to you soon.'
+                    + '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>';
+                
+                formParent.insertAdjacentElement('afterbegin', alertDiv);
+                
+                // Clear form
+                formElement.reset();
+            }
+            if (urlParams.has('error')) {
+                const alertDiv = document.createElement('div');
+                alertDiv.className = 'alert alert-danger alert-dismissible fade show';
+                alertDiv.role = 'alert';
+                alertDiv.innerHTML = 'There was a problem sending your message. Please try again.'
+                    + '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>';
+                
+                formParent.insertAdjacentElement('afterbegin', alertDiv);
+            }
+        });
+
+        // Existing JavaScript for client-side form validation and loading state
+        document.getElementById('contact_form').addEventListener('submit', function(event) {
+            let valid = true;
+            const name = document.getElementById('name');
+            const email = document.getElementById('email');
+            const phone = document.getElementById('phone');
+            const subject = document.getElementById('subject');
+            const message = document.getElementById('message');
+            
+            // Reset previous error states
+            document.querySelectorAll('.form-control.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+            
+            // Name validation
+            if (name.value.trim() === '') {
+                name.classList.add('is-invalid');
+                valid = false;
+            }
+            
+            // Email validation
+            const emailRegex = /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/;
+            if (!emailRegex.test(email.value)) {
+                email.classList.add('is-invalid');
+                valid = false;
+            }
+            
+            // Phone validation (simple example, consider a more robust regex for production)
+            const phoneRegex = /^\+?\d{10,15}$/;
+            if (!phoneRegex.test(phone.value)) {
+                phone.classList.add('is-invalid');
+                valid = false;
+            }
+            
+            // Subject validation
+            if (subject.value === '') {
+                subject.classList.add('is-invalid');
+                valid = false;
+            }
+            
+            // Message validation
+            if (message.value.trim().length < 10) {
+                message.classList.add('is-invalid');
+                valid = false;
+            }
+            
+            if (!valid) {
+                event.preventDefault();
+            } else {
+                // Show loading state
+                const submitBtn = event.target.querySelector('button[type="submit"]');
+                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Sending...';
+                submitBtn.disabled = true;
+            }
+        });
+    </script>
+</body>
+</html>
